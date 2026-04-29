@@ -1,0 +1,30 @@
+# Overlay para produção: worker de filas (Redis) além da app HTTP.
+# Uso: docker compose -f compose.yaml -f docker-compose.prod.yml up -d
+# Define APP_ENV=production, APP_DEBUG=false e variáveis de BD/Redis no ambiente ou ficheiro .env.
+
+services:
+    queue:
+        build:
+            context: '.'
+            dockerfile: Dockerfile
+        image: '${DOCKER_IMAGE:-unnicapay/app:latest}'
+        restart: unless-stopped
+        env_file:
+            - .env
+        environment:
+            APP_ENV: production
+            QUEUE_CONNECTION: redis
+            REDIS_CLIENT: predis
+        depends_on:
+            mysql:
+                condition: service_healthy
+            redis:
+                condition: service_healthy
+        command: >
+            php artisan queue:work redis
+            --sleep=3
+            --tries=3
+            --max-time=3600
+            --no-interaction
+        networks:
+            - sail

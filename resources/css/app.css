@@ -1,0 +1,125 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+[x-cloak] {
+    display: none !important;
+}
+
+/* Menu de ações (teleport body): garantir coluna + SVG pequeno mesmo se custom.css falhar */
+.app-actions-menu {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.125rem;
+    box-sizing: border-box;
+}
+
+.app-actions-menu__btn {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.5rem;
+    width: 100%;
+    margin: 0;
+    box-sizing: border-box;
+    text-align: left;
+}
+
+.app-actions-menu__btn svg {
+    width: 0.875rem;
+    height: 0.875rem;
+    min-width: 0.875rem;
+    min-height: 0.875rem;
+    flex-shrink: 0;
+    display: block;
+}
+
+/* Menu lateral: rolagem funcional sem barra visível (reforçado em public/css/custom.css) */
+.sidebar-nav-scroll {
+    -ms-overflow-style: none !important;
+    scrollbar-width: none !important;
+}
+
+.sidebar-nav-scroll::-webkit-scrollbar {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+    background: transparent !important;
+}
+
+/*
+ * Menu lateral: fundo claro, texto slate (não branco), ícones com --brand definido no <body>.
+ * Reforço com !important para vencer regras antigas de public/css/custom.css em cache.
+ */
+.app-sidebar-bg {
+    background-color: #ffffff !important;
+    color: #334155 !important;
+}
+
+.app-sidebar-bg nav.sidebar-nav-scroll a {
+    color: #475569 !important;
+}
+
+.app-sidebar-bg nav.sidebar-nav-scroll a:hover {
+    color: #0f172a !important;
+}
+
+.app-sidebar-bg nav.sidebar-nav-scroll a.nav-link-active {
+    color: #0f172a !important;
+}
+
+.app-sidebar-bg .sidebar-nav-section-title {
+    color: #64748b !important;
+    font-size: 10px;
+    line-height: 1.35;
+    letter-spacing: 0.12em;
+    text-align: left;
+    text-transform: uppercase;
+}
+
+.app-sidebar-bg .sidebar-search-wrap input {
+    color: #1e293b !important;
+}
+
+.app-sidebar-bg .sidebar-search-wrap input::placeholder {
+    color: #94a3b8 !important;
+}
+
+.app-sidebar-bg .nav-icon-wrapper {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.85rem;
+    height: 1.85rem;
+    border-radius: 0.5rem;
+    flex-shrink: 0;
+    background-color: color-mix(in srgb, var(--brand, #1d4ed8) 12%, #ffffff);
+    color: var(--brand, #1d4ed8);
+    transition:
+        background-color 0.15s ease,
+        color 0.15s ease,
+        box-shadow 0.15s ease;
+}
+
+.app-sidebar-bg .group:hover .nav-icon-wrapper {
+    background-color: color-mix(in srgb, var(--brand, #1d4ed8) 20%, #ffffff);
+    color: var(--brand, #1d4ed8);
+}
+
+.app-sidebar-bg a.nav-link-active .nav-icon-wrapper {
+    background-color: color-mix(in srgb, var(--brand, #1d4ed8) 22%, #ffffff);
+    color: var(--brand, #1d4ed8);
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--brand, #1d4ed8) 32%, transparent);
+}
+
+.app-sidebar-bg .nav-icon-wrapper svg {
+    width: 1.1rem !important;
+    height: 1.1rem !important;
+}
+
+.app-sidebar-bg .sidebar-search-wrap svg {
+    width: 1rem !important;
+    height: 1rem !important;
+    flex-shrink: 0;
+}

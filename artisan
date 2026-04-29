@@ -1,0 +1,29 @@
+#!/usr/bin/env php
+<?php
+
+use Illuminate\Foundation\Application;
+use Symfony\Component\Console\Input\ArgvInput;
+
+define('LARAVEL_START', microtime(true));
+
+// Register the Composer autoloader...
+require __DIR__.'/vendor/autoload.php';
+
+$argv = $_SERVER['argv'] ?? [];
+if (in_array('test', $argv, true) && version_compare(PHP_VERSION, '8.3.0', '<')) {
+    fwrite(STDERR, sprintf(
+        "Os testes exigem PHP 8.3+ (composer.json / PHPUnit 12). Versão atual: %s (%s)\n".
+        "Instale PHP 8.3+ e use `php -v` para confirmar o PATH.\n",
+        PHP_VERSION,
+        PHP_BINARY
+    ));
+    exit(1);
+}
+
+// Bootstrap Laravel and handle the command...
+/** @var Application $app */
+$app = require_once __DIR__.'/bootstrap/app.php';
+
+$status = $app->handleCommand(new ArgvInput);
+
+exit($status);

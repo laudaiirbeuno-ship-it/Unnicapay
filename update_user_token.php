@@ -1,0 +1,30 @@
+<?php
+
+use App\Models\User;
+
+// Bootstrap Laravel
+require __DIR__ . '/vendor/autoload.php';
+$app = require __DIR__ . '/bootstrap/app.php';
+
+// Setup DB connection
+$app->make('Illuminate\Contracts\Http\Kernel');
+
+$user = User::where('email', 'buenolaudair@gmail.com')->first();
+
+if ($user) {
+    $token = 'eyJhbGciOiJIUzI1NiJ9.eyJtZXJjaGFudF91dWlkIjoiN2Y2MGJmZDEtMzBlZS00MTFlLTlkNWYtNTBjYjJlYmNjYTFmIiwibWVyY2hhbnRfdXNlcl91dWlkIjoiMmExYjA5NmQtYzk4My00ZTU3LTljMzgtNzMwY2ZmZTM0Yjc3IiwicGVybWlzc2lvbnMiOiIvLy8vLy8vLy8vLy8vLzhCIiwiY2FwYWJpbGl0aWVzIjp7Im5mc2UiOnsiaGFzX2FjY2VzcyI6dHJ1ZSwicGxhbiI6ImZyZWUifSwiY29udHJhY3QudGVtcGxhdGUiOnsiaGFzX2FjY2VzcyI6ZmFsc2UsInBsYW4iOiJiYXNpYyJ9LCJjb250cmFjdC5iYXRjaCI6eyJoYXNfYWNjZXNzIjpmYWxzZSwicGxhbiI6InBybyJ9LCJiaWxsaW5nX3J1bGVyLm11dGUiOnsiaGFzX2FjY2VzcyI6dHJ1ZSwicGxhbiI6ImZyZWUifSwiYmlsbGluZ19ydWxlci5zbWFydCI6eyJoYXNfYWNjZXNzIjp0cnVlLCJwbGFuIjoiZnJlZSJ9LCJiaWxsaW5nX3J1bGVyLmFncmVzc2l2ZSI6eyJoYXNfYWNjZXNzIjp0cnVlLCJwbGFuIjoicHJvIn0sImJpbGxpbmdfcnVsZXIuY3VzdG9taXplZCI6eyJoYXNfYWNjZXNzIjp0cnVlLCJwbGFuIjoiYmFzaWMifSwiYW5ub3VuY2VtZW50LmRvY3VtZW50cyI6eyJoYXNfYWNjZXNzIjp0cnVlLCJwbGFuIjoiYmFzaWMifSwiY3JlZGl0X2NhcmRfcGxhbnMiOnsiZDMwX2FjY2VzcyI6dHJ1ZSwiZDMwX2FudGVjaXBhdGVkX2FjY2VzcyI6dHJ1ZSwiZDExNV9hY2Nlc3MiOnRydWUsImQ3X2FjY2VzcyI6dHJ1ZX0sInByb2R1Y3RfbGluay5wZXJzb25hbGl6ZWRfb3V0cHV0X3VybCI6eyJoYXNfYWNjZXNzIjpmYWxzZSwicGxhbiI6ImJhc2ljIn0sInByb2R1Y3RfbGluay5wZXJzb25hbGl6ZWRfdXJsIjp7Imhhc19hY2Nlc3MiOmZhbHNlLCJwbGFuIjoiYmFzaWMifSwiYWNjb3VudHNfcGF5YWJsZSI6eyJoYXNfYWNjZXNzIjpmYWxzZSwicGxhbiI6ImJhc2ljIn0sImJpbGxpbmcuYm9udXMiOnsiaGFzX2FjY2VzcyI6ZmFsc2UsInBsYW4iOiJwcm8ifSwiY3VzdG9tX2ZpZWxkLmZpZWxkX3R5cGVzLnNob3J0X3RleHQiOnsiaGFzX2FjY2VzcyI6dHJ1ZSwicGxhbiI6ImZyZWUifSwiY3VzdG9tX2ZpZWxkLmZpZWxkX3R5cGVzLnJhZGlvIjp7Imhhc19hY2Nlc3MiOmZhbHNlLCJwbGFuIjoiYmFzaWMifSwiY3VzdG9tX2ZpZWxkLmZpZWxkX3R5cGVzLmNoZWNrYm94Ijp7Imhhc19hY2Nlc3MiOmZhbHNlLCJwbGFuIjoiYmFzaWMifSwiY3VzdG9tX2ZpZWxkLmZpZWxkX3R5cGVzLmxvbmdfdGV4dCI6eyJoYXNfYWNjZXNzIjpmYWxzZSwicGxhbiI6ImJhc2ljIn0sImN1c3RvbV9maWVsZC5maWVsZF90eXBlcy5hY2NlcHQiOnsiaGFzX2FjY2VzcyI6ZmFsc2UsInBsYW4iOiJwcm8ifSwiY3VzdG9tX2ZpZWxkLmZpZWxkX3R5cGVzLnVwbG9hZCI6eyJoYXNfYWNjZXNzIjpmYWxzZSwicGxhbiI6InBybyJ9LCJjdXN0b21fZmllbGQuZmllbGRfdHlwZXMuZGF0ZSI6eyJoYXNfYWNjZXNzIjpmYWxzZSwicGxhbiI6ImJhc2ljIn0sImN1c3RvbV9maWVsZC5jb250ZXh0cy5pbnRlcm5hbF9jdXN0b21lciI6eyJoYXNfYWNjZXNzIjp0cnVlLCJwbGFuIjoiZnJlZSJ9LCJjdXN0b21fZmllbGQuY29udGV4dHMuY3VzdG9tZXIiOnsiaGFzX2FjY2VzcyI6ZmFsc2UsInBsYW4iOiJiYXNpYyJ9LCJjdXN0b21fZmllbGQuY29udGV4dHMucHJvZHVjdF9saW5rIjp7Imhhc19hY2Nlc3MiOmZhbHNlLCJwbGFuIjoiYmFzaWMifSwiY3VzdG9tX2ZpZWxkLmNvbnRleHRzLmNvbnRyYWN0X21vZGVsIjp7Imhhc19hY2Nlc3MiOmZhbHNlLCJwbGFuIjoiYmFzaWMifSwiZXh0cmFfbm90aWZpY2F0aW9uIjp7InNtc19mZWUiOiIwLjQ5IiwiZW1haWxfZmVlIjoiMC40OSIsIndwcF9mZWUiOiIwLjk5In0sImNhcm5lIjp7Imhhc19hY2Nlc3MiOmZhbHNlfSwib3RoZXJzIjp7InRyYWNraW5nX3NjcmlwdHMiOmZhbHNlLCJ3ZWJob29rcyI6ZmFsc2V9LCJ3b3JrZmxvdyI6eyJoYXNfYWNjZXNzIjpmYWxzZSwicGxhbiI6Imdyb3cifSwid2hhdHNhcHBfY29leGlzdGVuY2UiOnsiZW5hYmxlZCI6ZmFsc2UsInN0YXR1cyI6ImRpc2Nvbm5lY3RlZCJ9fSwiZXhwIjo0OTMxNTE2OTA0LCJhcGkiOnRydWV9.XgzHGl0Ic1NHWtVmcG69jg2Uj0REMSJcvohgFdKYPbk';
+    
+    $user->update([
+        'integration_clientbase_enabled' => true,
+        'clientbase_api_token' => $token,
+        'clientbase_customer_uuid' => '2a1b096d-c983-4e57-9c38-730cffe34b77',
+    ]);
+    
+    echo "✅ User updated successfully!\n";
+    echo "Email: " . $user->email . "\n";
+    echo "Integration Enabled: " . ($user->integration_clientbase_enabled ? "YES" : "NO") . "\n";
+    echo "Token Set: " . (filled($user->clientbase_api_token) ? "YES (" . substr($user->clientbase_api_token, 0, 20) . "...)" : "NO") . "\n";
+    echo "Customer UUID: " . $user->clientbase_customer_uuid . "\n";
+} else {
+    echo "❌ User not found\n";
+}
